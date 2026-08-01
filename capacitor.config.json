@@ -1,0 +1,6 @@
+{
+  "appId": "com.timebridge.app",
+  "appName": "TimeBridge",
+  "webDir": "dist",
+  "server": {"androidScheme": "https"}
+}

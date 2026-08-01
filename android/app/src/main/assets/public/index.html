@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f9">
+  <meta name="description" content="Convert dates and times between major cities worldwide.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>TimeBridge</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <div>
+        <p class="eyebrow">WORLD TIME</p>
+        <h1>TimeBridge</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" aria-label="Toggle dark theme">☾</button>
+    </header>
+
+    <section class="converter-card" aria-label="Time converter">
+      <div class="city-block">
+        <label for="fromCity">From</label>
+        <button id="fromCity" class="city-picker" type="button">
+          <span><strong id="fromName">Toronto</strong><small id="fromZone">Canada · EDT</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="date-time-row">
+        <label><span>Date</span><input id="dateInput" type="date"></label>
+        <label><span>Time</span><input id="timeInput" type="time" step="60"></label>
+      </div>
+
+      <button id="swapButton" class="swap-button" type="button" aria-label="Swap cities">⇅</button>
+
+      <div class="city-block">
+        <label for="toCity">To</label>
+        <button id="toCity" class="city-picker" type="button">
+          <span><strong id="toName">Tehran</strong><small id="toZone">Iran · GMT+3:30</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="result-panel" aria-live="polite">
+        <p id="resultDate">—</p>
+        <p id="resultTime">—</p>
+        <p id="difference">—</p>
+      </div>
+
+      <button id="nowButton" class="secondary-button" type="button">Use current time</button>
+    </section>
+
+    <section class="info-row">
+      <span>Automatic daylight-saving adjustment</span>
+      <span class="status-dot" aria-label="Enabled"></span>
+    </section>
+  </main>
+
+  <dialog id="cityDialog">
+    <form method="dialog" class="dialog-sheet">
+      <div class="dialog-header">
+        <div><p class="eyebrow">SELECT LOCATION</p><h2>Choose a city</h2></div>
+        <button class="icon-button" value="cancel" aria-label="Close">×</button>
+      </div>
+      <input id="citySearch" class="search-input" type="search" placeholder="Search city or country" autocomplete="off">
+      <div id="cityList" class="city-list"></div>
+    </form>
+  </dialog>
+
+  <script src="cities.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
